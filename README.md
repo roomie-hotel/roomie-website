@@ -1,5 +1,7 @@
-# ROOMIE 旅米 — V1 local prototype
-
-本機測試：解壓縮後用 VS Code Live Server 或在此資料夾執行 `python -m http.server 8000`，瀏覽 http://localhost:8000/ 及 http://localhost:8000/admin.html 。同一瀏覽器同一來源共享 localStorage。不要輸入真實資料，不要公開部署 admin.html。直接開啟 file:// 時跨頁資料同步不一定有效。
-
-六間飯店只是展示清單，價格未核實、照片待授權，無即時庫存。客服只有本機留言，無真人傳送、回覆或隔離。管理員登入、伺服器端權限、Supabase、逐日房價、付款及正式部署尚未實作。正式版需將公開商品與私人成本拆表、使用 RLS、驗證管理員與每個客人、伺服器端驗證、限制濫用及測試權限。商業授權及商標須先確認。
+# ROOMIE V2 Cloud Edition
+1. Supabase SQL Editor: run upgrade.sql (not the original schema again).
+2. Authentication settings: enable anonymous sign-ins for customer chat. Before public release configure CAPTCHA and network rate limits; this build does not include CAPTCHA client integration. Keep the deployment private for testing.
+3. Upload index.html, admin.html, style.css, cloud.js, front.js, admin.js, README.md to the root of the existing GitHub repository, replacing matching files. Remove obsolete data.js. Do not upload database secrets. upgrade.sql is for SQL Editor only.
+4. Deploy as a static site (no build command). Use a commercial-compatible hosting plan for actual business. Open /admin.html and sign in with the previously authorized admin email/password. Add rooms, prices and authorized photos, then activate hotel and room. Front page shows active hotels only.
+5. Test with two separate private browser sessions: send messages, verify each cannot see the other's conversation, reply from admin, verify non-admin cannot read costs or orders or call admin RPCs. Verify logged-out and non-admin access denied. Revoke the previously exposed secret key before deployment.
+6. Customer anonymous identity is browser-specific; clearing browser storage loses chat access. Favorites are local only. Orders are manual, no payments or confirmed inventory. Rates are first-night reference only on front page; order totals use all nights. No photo upload, only authorized HTTPS links. No live database/browser tests were performed in the build environment. CDN dependency requires internet. Do not use real personal data until access tests, CAPTCHA and commercial authorization are complete.
